@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>NepZone 🇳🇵</title>
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+</head>
+
+
+<body>
+
+
+<div class="app">
+
+
+    <!-- ========================================= -->
+    <!-- SERVER SIDEBAR -->
+    <!-- ========================================= -->
+
+    <aside class="server-bar">
+
+        <div class="brand">
+            <span>🇳🇵</span>
+        </div>
+
+        <div class="server active">
+            NZ
+        </div>
+
+        <div class="server">
+            🎮
+        </div>
+
+        <div class="server">
+            🎵
+        </div>
+
+        <div class="server">
+            💻
+        </div>
+
+        <div class="server">
+            🎨
+        </div>
+
+        <div class="server add-server">
+            <i class="fa-solid fa-plus"></i>
+        </div>
+
+        <div class="server explore">
+            <i class="fa-solid fa-compass"></i>
+        </div>
+
+    </aside>
+
+
+    <!-- ========================================= -->
+    <!-- CHANNEL SIDEBAR -->
+    <!-- ========================================= -->
+
+    <aside class="channel-sidebar">
+
+
+        <div class="server-header">
+
+            <div>
+
+                <h2>NepZone</h2>
+
+                <span>
+                    🇳🇵 Nepal's Community
+                </span>
+
+            </div>
+
+            <button class="icon-btn">
+
+                <i class="fa-solid fa-chevron-down"></i>
+
+            </button>
+
+        </div>
+
+
+        <!-- CHANNEL SEARCH -->
+
+        <div class="channel-search">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input
+                type="text"
+                id="channelSearch"
+                placeholder="Search channels..."
+            >
+
+        </div>
+
+
+        <!-- CHANNEL LIST -->
+
+        <div class="channel-list">
+
+
+            <div class="category">
+
+                <span>
+                    TEXT CHANNELS
+                </span>
+
+                <i class="fa-solid fa-plus"></i>
+
+            </div>
+
+
+            <button
+                class="channel active-channel"
+                data-channel="general"
+            >
+
+                <i class="fa-solid fa-hashtag"></i>
+
+                <span>
+                    general
+                </span>
+
+            </button>
+
+
+            <button
+                class="channel"
+                data-channel="nepal"
+            >
+
+                <i class="fa-solid fa-hashtag"></i>
+
+                <span>
+                    nepal
+                </span>
+
+            </button>
+
+
+            <button
+                class="channel"
+                data-channel="gaming"
+            >
+
+                <i class="fa-solid fa-hashtag"></i>
+
+                <span>
+                    gaming
+                </span>
+
+            </button>
+
+
+            <button
+                class="channel"
+                data-channel="memes"
+            >
+
+                <i class="fa-solid fa-hashtag"></i>
+
+                <span>
+                    memes
+                </span>
+
+            </button>
+
+
+            <button
+                class="channel"
+                data-channel="music"
+            >
+
+                <i class="fa-solid fa-hashtag"></i>
+
+                <span>
+                    music
+                </span>
+
+            </button>
+
+
+            <!-- VOICE CHANNELS -->
+
+            <div class="category voice-category">
+
+                <span>
+                    VOICE CHANNELS
+                </span>
+
+                <i class="fa-solid fa-plus"></i>
+
+            </div>
+
+
+            <div class="voice-channel">
+
+                <i class="fa-solid fa-volume-high"></i>
+
+                <span>
+                    General
+                </span>
+
+            </div>
+
+
+            <div class="voice-channel">
+
+                <i class="fa-solid fa-volume-high"></i>
+
+                <span>
+                    Gaming Lounge
+                </span>
+
+            </div>
+
+
+            <div class="voice-channel">
+
+                <i class="fa-solid fa-volume-high"></i>
+
+                <span>
+                    Chill Zone
+                </span>
+
+            </div>
+
+
+        </div>
+
+
+        <!-- ========================================= -->
+        <!-- CURRENT USER PANEL -->
+        <!-- ========================================= -->
+
+        <div class="user-panel">
+
+            <div class="user-info">
+
+                <div class="avatar small">
+
+                    <span class="status-dot"></span>
+
+                </div>
+
+
+                <div>
+
+                    <strong>
+                        User
+                    </strong>
+
+                    <small>
+                        Online
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <div class="user-actions">
+
+                <button title="Mute">
+
+                    <i class="fa-solid fa-microphone"></i>
+
+                </button>
+
+
+                <button title="Deafen">
+
+                    <i class="fa-solid fa-headphones"></i>
+
+                </button>
+
+
+                <button
+                    id="settingsBtn"
+                    title="Settings"
+                >
+
+                    <i class="fa-solid fa-gear"></i>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ========================================= -->
+    <!-- MAIN CHAT -->
+    <!-- ========================================= -->
+
+    <main class="main">
+
+
+        <!-- CHAT HEADER -->
+
+        <header class="chat-header">
+
+
+            <div class="channel-title">
+
+
+                <div
+                    class="mobile-menu"
+                    id="mobileMenu"
+                >
+
+                    <i class="fa-solid fa-bars"></i>
+
+                </div>
+
+
+                <i class="fa-solid fa-hashtag"></i>
+
+
+                <strong id="channelName">
+                    general
+                </strong>
+
+
+                <span class="header-divider"></span>
+
+
+                <span id="channelDescription">
+                    Welcome to NepZone 🇳🇵
+                </span>
+
+
+            </div>
+
+
+            <div class="header-actions">
+
+
+                <button title="Notifications">
+
+                    <i class="fa-regular fa-bell"></i>
+
+                </button>
+
+
+                <button title="Pinned">
+
+                    <i class="fa-solid fa-thumbtack"></i>
+
+                </button>
+
+
+                <button
+                    title="Members"
+                    id="membersToggle"
+                >
+
+                    <i class="fa-solid fa-users"></i>
+
+                </button>
+
+
+                <div class="header-search">
+
+                    <input
+                        id="messageSearch"
+                        type="text"
+                        placeholder="Search"
+                    >
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                </div>
+
+
+            </div>
+
+
+        </header>
+
+
+        <!-- ========================================= -->
+        <!-- CHAT -->
+        <!-- ========================================= -->
+
+        <section class="chat">
+
+
+            <!-- WELCOME MESSAGE -->
+
+            <div class="welcome">
+
+
+                <div class="welcome-icon">
+
+                    <i class="fa-solid fa-hashtag"></i>
+
+                </div>
+
+
+                <h1>
+                    Welcome to #general!
+                </h1>
+
+
+                <p>
+
+                    This is the beginning of the
+                    <strong>#general</strong>
+                    channel.
+
+                </p>
+
+
+                <span>
+                    Talk, chill and connect with people across Nepal 🇳🇵
+                </span>
+
+
+            </div>
+
+
+            <!-- ========================================= -->
+            <!-- REAL DATABASE MESSAGES APPEAR HERE -->
+            <!-- ========================================= -->
+
+            <div id="messages"></div>
+
+
+            <!--
+                IMPORTANT:
+                No fake messages.
+                No fake users.
+                No fake typing indicator.
+            -->
+
+        </section>
+
+
+        <!-- ========================================= -->
+        <!-- MESSAGE COMPOSER -->
+        <!-- ========================================= -->
+
+        <div class="composer-wrapper">
+
+
+            <div class="composer">
+
+
+                <button
+                    class="attach"
+                    title="Attach"
+                >
+
+                    <i class="fa-solid fa-plus"></i>
+
+                </button>
+
+
+                <input
+                    id="messageInput"
+                    type="text"
+                    placeholder="Message #general"
+                    autocomplete="off"
+                    maxlength="2000"
+                >
+
+
+                <button title="Gift">
+
+                    <i class="fa-solid fa-gift"></i>
+
+                </button>
+
+
+                <button title="Emoji">
+
+                    <i class="fa-regular fa-face-smile"></i>
+
+                </button>
+
+
+                <button
+                    class="send-btn"
+                    id="sendBtn"
+                    title="Send"
+                >
+
+                    <i class="fa-solid fa-paper-plane"></i>
+
+                </button>
+
+
+            </div>
+
+
+        </div>
+
+
+    </main>
+
+
+    <!-- ========================================= -->
+    <!-- MEMBERS -->
+    <!-- ========================================= -->
+
+    <aside
+        class="members-sidebar"
+        id="membersSidebar"
+    >
+
+
+        <div class="members-header">
+
+            <span>
+                ONLINE
+            </span>
+
+        </div>
+
+
+        <!--
+            Real members will be added here later
+            from Supabase.
+
+            There are NO hard-coded users here.
+        -->
+
+        <div id="membersList"></div>
+
+
+        <div class="members-header offline">
+
+            <span>
+                OFFLINE
+            </span>
+
+        </div>
+
+
+        <div id="offlineMembersList"></div>
+
+
+    </aside>
+
+
+</div>
+
+
+<!-- ========================================= -->
+<!-- PROFILE MODAL -->
+<!-- ========================================= -->
+
+<div
+    class="modal hidden"
+    id="profileModal"
+>
+
+
+    <div class="profile-card">
+
+
+        <button
+            class="close-modal"
+            id="closeProfile"
+        >
+
+            <i class="fa-solid fa-xmark"></i>
+
+        </button>
+
+
+        <div class="profile-cover"></div>
+
+
+        <div class="profile-body">
+
+
+            <div class="profile-avatar">
+
+                <span></span>
+
+            </div>
+
+
+            <h2 id="profileName">
+                User
+            </h2>
+
+
+            <p
+                class="username"
+                id="profileUsername"
+            >
+                @user
+            </p>
+
+
+            <div class="profile-status">
+
+                <span></span>
+
+                Online
+
+            </div>
+
+
+            <p class="bio">
+                Welcome to NepZone 🇳🇵
+            </p>
+
+
+            <button class="profile-button">
+                Edit Profile
+            </button>
+
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+<!-- ========================================= -->
+<!-- GOOGLE LOGIN -->
+<!-- ========================================= -->
+
+<div
+    class="login-screen"
+    id="loginScreen"
+>
+
+
+    <div class="login-card">
+
+
+        <div class="login-logo">
+            🇳🇵
+        </div>
+
+
+        <h1>
+            Welcome to NepZone
+        </h1>
+
+
+        <p>
+            Connect with people, communities and friends.
+        </p>
+
+
+        <button
+            id="googleLogin"
+            class="google-login"
+        >
+
+            <i class="fa-brands fa-google"></i>
+
+            Continue with Google
+
+        </button>
+
+
+        <div class="login-note">
+
+            By continuing, you agree to NepZone's
+            Terms of Service and Privacy Policy.
+
+        </div>
+
+
+        <div
+            id="loginError"
+            class="login-error"
+        ></div>
+
+
+    </div>
+
+
+</div>
+
+
+<!-- ========================================= -->
+<!-- SUPABASE -->
+<!-- ========================================= -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+
+<!-- ========================================= -->
+<!-- NEPZONE JAVASCRIPT -->
+<!-- ========================================= -->
+
+<script src="script.js"></script>
+
+
+</body>
+
+</html>
